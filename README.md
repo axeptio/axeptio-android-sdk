@@ -40,11 +40,21 @@ See [release notes 2.2.0](releases/2.2.0.md) for the full breaking-change detail
 <br><br><br>
 
 ## 🚀Implementation
-The SDK is published on GitHub Packages, which requires authentication even to read. Create a GitHub personal access token (classic) with the `read:packages` scope, then expose it to Gradle. GitHub Actions sets `GITHUB_ACTOR` and `GITHUB_TOKEN` for you; on a local machine, export them before building:
+The SDK is published on GitHub Packages, which requires authentication even to read. Create a GitHub personal access token (classic) with the `read:packages` scope, then expose your username and the token to Gradle as `GITHUB_ACTOR` and `GITHUB_TOKEN`.
+
+On a local machine, export them before building:
 
 ```shell
 export GITHUB_ACTOR=<your GitHub username>
 export GITHUB_TOKEN=<your personal access token>
+```
+
+In GitHub Actions, `GITHUB_ACTOR` is already set, but `GITHUB_TOKEN` is not an environment variable by default. Store the token as a repository secret and map it in the build step:
+
+```yaml
+- run: ./gradlew assembleRelease
+  env:
+    GITHUB_TOKEN: ${{ secrets.AXEPTIO_PACKAGES_TOKEN }}
 ```
 
 Add the repository to `settings.gradle.kts`:
