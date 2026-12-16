@@ -45,8 +45,8 @@ The SDK is published on GitHub Packages, which requires authentication even to r
 On a local machine, export them before building:
 
 ```shell
-export GITHUB_ACTOR=<your GitHub username>
-export GITHUB_TOKEN=<your personal access token>
+export GITHUB_ACTOR="your-github-username"
+export GITHUB_TOKEN="your-personal-access-token"
 ```
 
 In GitHub Actions, `GITHUB_ACTOR` is already set, but `GITHUB_TOKEN` is not an environment variable by default. Store the token as a repository secret and map it in the build step:
