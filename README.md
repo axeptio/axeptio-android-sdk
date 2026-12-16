@@ -40,7 +40,14 @@ See [release notes 2.2.0](releases/2.2.0.md) for the full breaking-change detail
 <br><br><br>
 
 ## 🚀Implementation
-The SDK is published on GitHub Packages. Add the repository to `settings.gradle.kts`, with a GitHub token that has the `read:packages` scope:
+The SDK is published on GitHub Packages, which requires authentication even to read. Create a GitHub personal access token (classic) with the `read:packages` scope, then expose it to Gradle. GitHub Actions sets `GITHUB_ACTOR` and `GITHUB_TOKEN` for you; on a local machine, export them before building:
+
+```shell
+export GITHUB_ACTOR=<your GitHub username>
+export GITHUB_TOKEN=<your personal access token>
+```
+
+Add the repository to `settings.gradle.kts`:
 
 ```kotlin
 dependencyResolutionManagement {
