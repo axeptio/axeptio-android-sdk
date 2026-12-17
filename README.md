@@ -2,6 +2,9 @@
 
 # Package axeptio-android-sdk
 
+> **Status: LTS.** 2.7.0 is the long-term-support version of the legacy Android SDK: it works, but known bugs are not always fixed and it gets no new features. Versions older than 2.7.0 are deprecated: upgrade at least to 2.7.0.
+> For a new integration, or an app on Android 13 or later, use the [native Android SDK](https://github.com/axeptio/native-android-sdk).
+
 
 [![License](https://img.shields.io/badge/license-Axeptio%20Terms-blue.svg)](https://www.axept.io/fr/?axeptio_contract=terms_of_use_en) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/axeptio/sample-app-android/pulls)  [![Axeptio SDK Version](https://img.shields.io/github/v/release/axeptio/axeptio-android-sdk)](https://github.com/axeptio/axeptio-android-sdk/releases) [![Kotlin Integration](https://img.shields.io/badge/Integration-Kotlin%20%26%20Compose-blue)](https://github.com/axeptio/sample-app-android/tree/main/samplekotlin) [![Android SDK Compatibility](https://img.shields.io/badge/Android%20SDK-%3E%3D%2026-blue)](https://developer.android.com/studio)
 
@@ -37,14 +40,61 @@ See [release notes 2.2.0](releases/2.2.0.md) for the full breaking-change detail
 <br><br><br>
 
 ## 🚀Implementation
+The SDK is published on GitHub Packages, which requires authentication even to read. Create a GitHub personal access token (classic) with the `read:packages` scope, then expose your username and the token to Gradle as `GITHUB_ACTOR` and `GITHUB_TOKEN`.
+
+On a local machine, export them before building:
+
+```shell
+export GITHUB_ACTOR="your-github-username"
+export GITHUB_TOKEN="your-personal-access-token"
+```
+
+In GitHub Actions, `GITHUB_ACTOR` is already set, but `GITHUB_TOKEN` is not an environment variable by default. Store the token as a repository secret and map it in the build step:
+
+```yaml
+- run: ./gradlew assembleRelease
+  env:
+    GITHUB_TOKEN: ${{ secrets.AXEPTIO_PACKAGES_TOKEN }}
+```
+
+Add the repository to `settings.gradle.kts`:
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = uri("https://maven.pkg.github.com/axeptio/axeptio-android-sdk")
+            credentials {
+                username = System.getenv("GITHUB_ACTOR")
+                password = System.getenv("GITHUB_TOKEN")
+            }
+        }
+    }
+}
+```
+
+Then add the dependency to your module's `build.gradle.kts`:
+
+```kotlin
+dependencies {
+    implementation("io.axept.android:android-sdk:2.7.0")
+}
+```
+
 For detailed implementation instructions and configuration steps, please refer to the official [sample apps repository](https://github.com/axeptio/sample-app-android) The repository provides example applications and step-by-step guides to help you integrate the **Axeptio Android SDK** into your project.
 <br><br><br>
 
 ## Releases
-Latest release: **2.4.0**
+Latest release: **2.7.0** (LTS)
 
 | Version | Release notes |
 |---|---|
+| 2.7.0 | [notes](releases/2.7.0.md) — LTS |
+| 2.6.0 | [notes](releases/2.6.0.md) |
+| 2.5.1 | [notes](releases/2.5.1.md) |
+| 2.5.0 | [notes](releases/2.5.0.md) |
 | 2.4.0 | [notes](releases/2.4.0.md) |
 | 2.3.0 | [notes](releases/2.3.0.md) |
 | 2.2.0 | [notes](releases/2.2.0.md) — ⚠️ Java EOL |
